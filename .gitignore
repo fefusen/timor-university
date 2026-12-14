@@ -56,3 +56,11 @@ coverage
 .cache
 tmp
 temp
+
+# 密钥与环境变量
+.env.*
+!.env.schema
+!.env.example
+*.pem
+*.key
+keystore/
