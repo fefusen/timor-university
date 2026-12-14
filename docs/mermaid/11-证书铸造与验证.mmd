@@ -1,0 +1,32 @@
+flowchart TB
+    N0["发布或结课达标"]:::a
+    N1["生成唯一签发键"]:::n
+    N2{"是否已经铸造"}:::d
+    N3["失败先查询再补发"]:::x
+    N4["平台代付铸造"]:::b
+    N5["返回已有证书"]:::g
+    N6["转移 NFT 所有权"]:::b
+    N7["记录首次获证人"]:::g
+    N8["公开验证页"]:::b
+    N9["查询当前持有人"]:::n
+    N10["核对原始签发记录"]:::n
+    N11["展示两种身份及状态"]:::g
+    N0 --> N1
+    N1 --> N2
+    N4 -->|"失败"| N3
+    N4 -->|"确认"| N7
+    N7 --> N6
+    N7 --> N8
+    N5 --> N8
+    N6 --> N9
+    N9 --> N10
+    N10 --> N11
+    N8 --> N11
+    N2 -->|"是"| N5
+    N2 -->|"否"| N4
+    classDef a fill:#183454,stroke:#183454,color:#FFFFFF
+    classDef b fill:#ECF3FE,stroke:#96B5DA,color:#245896
+    classDef d fill:#FFF1DB,stroke:#DFA75B,color:#854300
+    classDef g fill:#E3F5F0,stroke:#79BDAF,color:#006B62
+    classDef x fill:#FEF0EB,stroke:#E6A489,color:#934115
+    classDef n fill:#F2F5F8,stroke:#B4C5D2,color:#163448

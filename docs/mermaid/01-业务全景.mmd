@@ -1,0 +1,29 @@
+flowchart TB
+    N0["讲师入驻"]:::a
+    N1["创建与审核课程"]:::n
+    N2["上链后开放购买"]:::b
+    N3["学员签名登录"]:::a
+    N4["兑换或使用余额"]:::n
+    N5["支付并托管"]:::b
+    N6["获得结课证书"]:::g
+    N7["学习并满足条件"]:::n
+    N8["开通学习权限"]:::n
+    N9["学员与邀请奖励"]:::g
+    N10["讲师与平台分账"]:::g
+    N11{"保护期结束<br/>无争议才结算"}:::d
+    N0 --> N1
+    N1 --> N2
+    N2 --> N5
+    N3 --> N4
+    N4 --> N5
+    N5 --> N8
+    N8 --> N7
+    N7 -->|"结算后"| N6
+    N8 --> N11
+    N11 --> N10
+    N10 -->|"合资格"| N9
+    classDef a fill:#183454,stroke:#183454,color:#FFFFFF
+    classDef b fill:#ECF3FE,stroke:#96B5DA,color:#245896
+    classDef d fill:#FFF1DB,stroke:#DFA75B,color:#854300
+    classDef g fill:#E3F5F0,stroke:#79BDAF,color:#006B62
+    classDef n fill:#F2F5F8,stroke:#B4C5D2,color:#163448

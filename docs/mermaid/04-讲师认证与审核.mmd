@@ -1,0 +1,26 @@
+flowchart TB
+    N0["学员提交申请"]:::a
+    N1{"资料完整吗"}:::d
+    N2["教务人员审核"]:::n
+    N3["补全后重新提交"]:::x
+    N4["记录驳回理由"]:::x
+    N5{"是否通过审核"}:::d
+    N6["切换身份"]:::g
+    N7["开放讲师工作台"]:::g
+    N8["添加讲师身份"]:::b
+    N0 --> N1
+    N1 -->|"是"| N2
+    N2 --> N5
+    N5 -->|"否"| N4
+    N4 --> N3
+    N5 -->|"是"| N8
+    N8 --> N7
+    N7 --> N6
+    N1 -->|"否"| N3
+    N3 --> N0
+    classDef a fill:#183454,stroke:#183454,color:#FFFFFF
+    classDef b fill:#ECF3FE,stroke:#96B5DA,color:#245896
+    classDef d fill:#FFF1DB,stroke:#DFA75B,color:#854300
+    classDef g fill:#E3F5F0,stroke:#79BDAF,color:#006B62
+    classDef x fill:#FEF0EB,stroke:#E6A489,color:#934115
+    classDef n fill:#F2F5F8,stroke:#B4C5D2,color:#163448

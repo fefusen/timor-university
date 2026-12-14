@@ -1,0 +1,31 @@
+flowchart TB
+    N0["授权人邀请"]:::a
+    N1["管理员激活并验证"]:::n
+    N2["关联一个或多角色"]:::b
+    N3["菜单与按钮"]:::n
+    N4["业务权限及范围"]:::n
+    N5["接口操作"]:::n
+    N6["拒绝并记录"]:::x
+    N7{"服务端校验通过吗"}:::d
+    N8{"涉及链上资金吗"}:::d
+    N9["记录审计日志"]:::g
+    N10["按授权执行"]:::g
+    N11["独立多签审批"]:::b
+    N0 --> N1
+    N1 --> N2
+    N2 --> N5
+    N5 --> N4
+    N4 --> N3
+    N4 --> N7
+    N7 -->|"否"| N6
+    N7 -->|"是"| N8
+    N11 -->|"批准后"| N10
+    N10 --> N9
+    N8 -->|"是"| N11
+    N8 -->|"否"| N10
+    classDef a fill:#183454,stroke:#183454,color:#FFFFFF
+    classDef b fill:#ECF3FE,stroke:#96B5DA,color:#245896
+    classDef d fill:#FFF1DB,stroke:#DFA75B,color:#854300
+    classDef g fill:#E3F5F0,stroke:#79BDAF,color:#006B62
+    classDef x fill:#FEF0EB,stroke:#E6A489,color:#934115
+    classDef n fill:#F2F5F8,stroke:#B4C5D2,color:#163448

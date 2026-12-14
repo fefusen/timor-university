@@ -1,0 +1,31 @@
+flowchart TB
+    N0["课程详情"]:::a
+    N1{"已有有效权益吗"}:::d
+    N2["进入学习"]:::g
+    N3["兑换 TIMOR"]:::b
+    N4{"余额充足吗"}:::d
+    N5["审核订单与授权"]:::n
+    N6["失败或拒签<br/>保留订单可重新确认"]:::x
+    N7{"链上确认成功吗"}:::d
+    N8["钱包提交购课交易"]:::b
+    N9["同步记录"]:::n
+    N10["资金托管生效"]:::g
+    N11["开通学习权限"]:::g
+    N0 --> N1
+    N1 -->|"是"| N2
+    N1 -->|"否"| N4
+    N4 -->|"否"| N3
+    N4 -->|"是"| N5
+    N5 --> N8
+    N8 --> N7
+    N7 -->|"否"| N6
+    N7 -->|"是"| N10
+    N10 --> N11
+    N10 --> N9
+    N3 -->|"兑换成功"| N4
+    classDef a fill:#183454,stroke:#183454,color:#FFFFFF
+    classDef b fill:#ECF3FE,stroke:#96B5DA,color:#245896
+    classDef d fill:#FFF1DB,stroke:#DFA75B,color:#854300
+    classDef g fill:#E3F5F0,stroke:#79BDAF,color:#006B62
+    classDef x fill:#FEF0EB,stroke:#E6A489,color:#934115
+    classDef n fill:#F2F5F8,stroke:#B4C5D2,color:#163448

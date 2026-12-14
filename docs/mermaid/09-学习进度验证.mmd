@@ -1,0 +1,31 @@
+flowchart TB
+    N0["播放或阅读"]:::a
+    N1{"属于必修内容吗"}:::d
+    N2["选修或试看<br/>不计入退款进度"]:::n
+    N3["视频合并观看区间"]:::n
+    N4{"按课时类型取数"}:::d
+    N5["图文核验有效阅读"]:::n
+    N6["视频覆盖率"]:::b
+    N7["按时长累计进度"]:::b
+    N8["阅读完成比例"]:::b
+    N9["继续未完成课时"]:::x
+    N10{"全部必修达标吗"}:::d
+    N11["进入结课判断"]:::g
+    N0 --> N1
+    N1 -->|"否"| N2
+    N1 -->|"是"| N4
+    N4 -->|"视频"| N3
+    N4 -->|"图文"| N5
+    N3 --> N6
+    N5 --> N8
+    N6 --> N7
+    N8 --> N7
+    N7 --> N10
+    N10 -->|"否"| N9
+    N10 -->|"是"| N11
+    classDef a fill:#183454,stroke:#183454,color:#FFFFFF
+    classDef b fill:#ECF3FE,stroke:#96B5DA,color:#245896
+    classDef d fill:#FFF1DB,stroke:#DFA75B,color:#854300
+    classDef g fill:#E3F5F0,stroke:#79BDAF,color:#006B62
+    classDef x fill:#FEF0EB,stroke:#E6A489,color:#934115
+    classDef n fill:#F2F5F8,stroke:#B4C5D2,color:#163448

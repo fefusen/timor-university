@@ -1,0 +1,32 @@
+flowchart TB
+    N0["新建课程草稿"]:::a
+    N1["编辑必修课时"]:::n
+    N2{"是否考试"}:::d
+    N3["退回修改"]:::x
+    N4["提交课程审核"]:::n
+    N5["配置题库和分数"]:::n
+    N6["发布版本快照"]:::n
+    N7{"审核通过吗"}:::d
+    N8["登记失败可重试"]:::x
+    N9["登记课程上链"]:::b
+    N10["确认后上架"]:::g
+    N11["发证及补贴审核"]:::g
+    N0 --> N1
+    N1 --> N2
+    N5 --> N4
+    N4 --> N7
+    N7 -->|"是"| N6
+    N6 --> N9
+    N9 -->|"成功"| N10
+    N10 --> N11
+    N3 --> N0
+    N2 -->|"是"| N5
+    N2 -->|"免试"| N4
+    N7 -->|"否"| N3
+    N9 -->|"失败"| N8
+    classDef a fill:#183454,stroke:#183454,color:#FFFFFF
+    classDef b fill:#ECF3FE,stroke:#96B5DA,color:#245896
+    classDef d fill:#FFF1DB,stroke:#DFA75B,color:#854300
+    classDef g fill:#E3F5F0,stroke:#79BDAF,color:#006B62
+    classDef x fill:#FEF0EB,stroke:#E6A489,color:#934115
+    classDef n fill:#F2F5F8,stroke:#B4C5D2,color:#163448

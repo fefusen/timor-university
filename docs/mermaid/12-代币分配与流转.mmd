@@ -1,0 +1,31 @@
+flowchart TB
+    N1["固定发行 1,000 万"]:::a
+    N3["销售及流动性<br/>200 万＋150 万"]:::n
+    N4["两类激励与活动<br/>150＋150＋30＋20 万"]:::n
+    N5["生态、团队、风险<br/>各 100 万"]:::n
+    N6["一级市场兑换<br/>二级储备暂不启用"]:::b
+    N7["讲师与学员奖励<br/>含活动及邀请"]:::g
+    N8["风险储备<br/>特殊退款赔付"]:::n
+    N9["用户钱包"]:::b
+    N10["支付课程订单"]:::b
+    N11["结算与分配"]:::g
+    N12["讲师和平台 90%"]:::g
+    N13["补充激励池 5%"]:::g
+    N14["补充生态储备 5%"]:::g
+    N1 --> N4
+    N3 --> N6
+    N4 --> N7
+    N5 --> N8
+    N6 --> N9
+    N7 -->|"可再购"| N10
+    N9 --> N10
+    N10 --> N11
+    N11 --> N14
+    N1 --> N3
+    N1 --> N5
+    N11 --> N12
+    N11 --> N13
+    classDef a fill:#183454,stroke:#183454,color:#FFFFFF
+    classDef b fill:#ECF3FE,stroke:#96B5DA,color:#245896
+    classDef g fill:#E3F5F0,stroke:#79BDAF,color:#006B62
+    classDef n fill:#F2F5F8,stroke:#B4C5D2,color:#163448

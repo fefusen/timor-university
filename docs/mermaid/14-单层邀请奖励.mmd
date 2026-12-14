@@ -1,0 +1,31 @@
+flowchart TB
+    N0["分享专属邀请链接"]:::a
+    N1["新用户注册时绑定"]:::n
+    N2{"有效且非自邀吗"}:::d
+    N3["首笔有效付费结算"]:::n
+    N4["锁定直接邀请人"]:::b
+    N5["无邀请奖励"]:::x
+    N6["购课部分 3%"]:::n
+    N7["首次付费完课<br/>对应订单已结算"]:::n
+    N8["完课部分 1%"]:::n
+    N9["核算购课金额"]:::b
+    N10["累计最高 40<br/>按每位受邀人封顶"]:::g
+    N11["核算完课金额"]:::b
+    N0 --> N1
+    N1 --> N2
+    N4 --> N3
+    N4 --> N7
+    N3 --> N6
+    N7 --> N8
+    N6 --> N9
+    N9 --> N10
+    N8 --> N11
+    N11 --> N10
+    N2 -->|"否"| N5
+    N2 -->|"是"| N4
+    classDef a fill:#183454,stroke:#183454,color:#FFFFFF
+    classDef b fill:#ECF3FE,stroke:#96B5DA,color:#245896
+    classDef d fill:#FFF1DB,stroke:#DFA75B,color:#854300
+    classDef g fill:#E3F5F0,stroke:#79BDAF,color:#006B62
+    classDef x fill:#FEF0EB,stroke:#E6A489,color:#934115
+    classDef n fill:#F2F5F8,stroke:#B4C5D2,color:#163448

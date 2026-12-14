@@ -1,0 +1,24 @@
+flowchart TB
+    N0["连接钱包"]:::a
+    N1["请求一次性随机数"]:::n
+    N2["钱包签名"]:::n
+    N3["提示重新签名"]:::x
+    N4{"验签与校验时效"}:::d
+    N5["提交签名和原文"]:::n
+    N6["填写资料及邀请码"]:::n
+    N7{"账户已存在吗"}:::d
+    N8["建立登录会话"]:::g
+    N0 --> N1
+    N1 --> N2
+    N2 --> N5
+    N5 --> N4
+    N4 -->|"失败"| N3
+    N4 -->|"通过"| N7
+    N7 -->|"否"| N6
+    N7 -->|"是"| N8
+    N6 -->|"注册完成"| N8
+    classDef a fill:#183454,stroke:#183454,color:#FFFFFF
+    classDef d fill:#FFF1DB,stroke:#DFA75B,color:#854300
+    classDef g fill:#E3F5F0,stroke:#79BDAF,color:#006B62
+    classDef x fill:#FEF0EB,stroke:#E6A489,color:#934115
+    classDef n fill:#F2F5F8,stroke:#B4C5D2,color:#163448

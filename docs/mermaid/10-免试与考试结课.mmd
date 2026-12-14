@@ -1,0 +1,32 @@
+flowchart TB
+    N0["完成全部必修"]:::a
+    N1{"该版本是否免试"}:::d
+    N2["抽题并提交"]:::n
+    N3["检查订单状态"]:::n
+    N4["确认完课"]:::g
+    N5{"成绩达标吗"}:::d
+    N6{"已结算或免费吗"}:::d
+    N7["核验发放资格"]:::b
+    N8["发放完课 NFT"]:::g
+    N9["等待到期或解冻"]:::n
+    N10{"付费且符合奖励吗"}:::d
+    N11["发放 TIMOR"]:::g
+    N0 --> N1
+    N1 -->|"否"| N2
+    N1 -->|"是"| N4
+    N2 --> N5
+    N5 -->|"是"| N4
+    N4 --> N3
+    N3 --> N6
+    N6 -->|"否"| N9
+    N6 -->|"是"| N7
+    N7 --> N8
+    N7 --> N10
+    N10 -->|"是"| N11
+    N5 -->|"未过补考"| N2
+    N9 --> N6
+    classDef a fill:#183454,stroke:#183454,color:#FFFFFF
+    classDef b fill:#ECF3FE,stroke:#96B5DA,color:#245896
+    classDef d fill:#FFF1DB,stroke:#DFA75B,color:#854300
+    classDef g fill:#E3F5F0,stroke:#79BDAF,color:#006B62
+    classDef n fill:#F2F5F8,stroke:#B4C5D2,color:#163448

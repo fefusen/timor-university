@@ -1,0 +1,30 @@
+flowchart TB
+    N0["业务事件达标"]:::a
+    N1["去重并确定阶段"]:::n
+    N2["按实付计算基础额"]:::n
+    N3["驳回并记录原因"]:::x
+    N4{"通过风控吗"}:::d
+    N5["应用活动与封顶"]:::n
+    N6["暂停新增名额"]:::n
+    N7{"预算是否可用"}:::d
+    N8["预留额度与版本"]:::b
+    N9["取消并释放预留"]:::x
+    N10{"结算条件成立吗"}:::d
+    N11["发放并核销"]:::g
+    N0 --> N1
+    N1 --> N2
+    N2 --> N5
+    N5 --> N4
+    N4 -->|"否"| N3
+    N4 -->|"是"| N7
+    N7 -->|"否"| N6
+    N7 -->|"是"| N8
+    N10 -->|"退款"| N9
+    N10 -->|"是"| N11
+    N8 --> N10
+    classDef a fill:#183454,stroke:#183454,color:#FFFFFF
+    classDef b fill:#ECF3FE,stroke:#96B5DA,color:#245896
+    classDef d fill:#FFF1DB,stroke:#DFA75B,color:#854300
+    classDef g fill:#E3F5F0,stroke:#79BDAF,color:#006B62
+    classDef x fill:#FEF0EB,stroke:#E6A489,color:#934115
+    classDef n fill:#F2F5F8,stroke:#B4C5D2,color:#163448

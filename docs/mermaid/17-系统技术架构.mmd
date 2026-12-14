@@ -1,0 +1,30 @@
+flowchart TB
+    N0["学员端与讲师端"]:::a
+    N1["业务 API 与权限"]:::b
+    N2["平台管理端"]:::a
+    N3["用户钱包"]:::b
+    N4["应用服务<br/>教务、订单、风控"]:::n
+    N5["数据库与媒体存储"]:::n
+    N6["单条 EVM 测试链"]:::b
+    N7["事件索引与对账"]:::n
+    N8["异步执行器<br/>发证、奖励、结算"]:::n
+    N9["代币与一级销售"]:::g
+    N10["课程与资金托管"]:::g
+    N11["奖励与 NFT 合约"]:::g
+    N0 --> N1
+    N2 --> N1
+    N0 --> N3
+    N3 --> N6
+    N1 --> N4
+    N4 --> N5
+    N6 -->|"事件"| N7
+    N7 -->|"回写"| N4
+    N5 --> N8
+    N6 --> N9
+    N6 --> N10
+    N6 --> N11
+    N8 -->|"受限交易"| N6
+    classDef a fill:#183454,stroke:#183454,color:#FFFFFF
+    classDef b fill:#ECF3FE,stroke:#96B5DA,color:#245896
+    classDef g fill:#E3F5F0,stroke:#79BDAF,color:#006B62
+    classDef n fill:#F2F5F8,stroke:#B4C5D2,color:#163448

@@ -1,0 +1,63 @@
+erDiagram
+    USERS {
+        string user_id PK
+        string wallet
+    }
+    ORDERS {
+        string order_id PK
+        string user_id FK
+        string version_id FK
+    }
+    VERSIONS {
+        string version_id PK
+        string course_id FK
+    }
+    INVITES {
+        string invite_id PK
+        string invitee_id FK
+    }
+    ENROLLMENTS {
+        string enrollment_id PK
+        string order_id FK
+    }
+    LESSONS {
+        string lesson_id PK
+        string version_id FK
+    }
+    REFUNDS {
+        string refund_id PK
+        string order_id FK
+    }
+    COMPLETIONS {
+        string completion_id PK
+        string enrollment_id FK
+    }
+    PROGRESS {
+        string progress_id PK
+        string lesson_id FK
+        string enrollment_id FK
+    }
+    ISSUES {
+        string issue_id PK
+        string source_key
+    }
+    CERTIFICATES {
+        string token_id PK
+        string issue_id FK
+    }
+    PAYOUTS {
+        string payment_id PK
+        string issue_id FK
+    }
+    USERS ||--o{ ORDERS : "下单"
+    USERS ||--o| INVITES : "被邀请"
+    VERSIONS ||--o{ ORDERS : "售出"
+    VERSIONS ||--o{ LESSONS : "包含"
+    ORDERS ||--o| ENROLLMENTS : "开通"
+    ENROLLMENTS ||--o| COMPLETIONS : "完成"
+    LESSONS ||--o{ PROGRESS : "学习"
+    ORDERS ||--o{ REFUNDS : "申诉"
+    ENROLLMENTS ||--o{ PROGRESS : "跟踪"
+    COMPLETIONS ||--o{ ISSUES : "触发"
+    ISSUES ||--o| CERTIFICATES : "铸造"
+    ISSUES ||--o| PAYOUTS : "发币"

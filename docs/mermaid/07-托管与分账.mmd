@@ -1,0 +1,31 @@
+flowchart TB
+    N0["实付 1,000"]:::a
+    N1["合约托管"]:::b
+    N2{"已申请退款吗"}:::d
+    N3["原路退回 1,000"]:::g
+    N4{"符合普通退款吗"}:::d
+    N5["等待保护期结束"]:::n
+    N6["冻结并人工复核"]:::x
+    N7{"存在有效争议吗"}:::d
+    N8["执行分账"]:::b
+    N9["激励与储备 100<br/>讲师 20、学员 30、生态 50"]:::g
+    N10["平台分成 100"]:::g
+    N11["讲师收入 800"]:::g
+    N0 --> N1
+    N1 --> N2
+    N4 -->|"是"| N3
+    N4 -->|"否"| N5
+    N7 -->|"是"| N6
+    N7 -->|"否"| N8
+    N8 --> N11
+    N2 -->|"否"| N5
+    N2 -->|"是"| N4
+    N8 --> N10
+    N8 --> N9
+    N5 --> N7
+    classDef a fill:#183454,stroke:#183454,color:#FFFFFF
+    classDef b fill:#ECF3FE,stroke:#96B5DA,color:#245896
+    classDef d fill:#FFF1DB,stroke:#DFA75B,color:#854300
+    classDef g fill:#E3F5F0,stroke:#79BDAF,color:#006B62
+    classDef x fill:#FEF0EB,stroke:#E6A489,color:#934115
+    classDef n fill:#F2F5F8,stroke:#B4C5D2,color:#163448
