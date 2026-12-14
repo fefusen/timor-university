@@ -1,0 +1,39 @@
+{
+  "name": "web3-university",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "check-types": "turbo run check-types",
+    "dev:native": "turbo run dev -F native --",
+    "dev:web": "turbo run dev -F web --",
+    "dev:server": "turbo run dev -F server --",
+    "db:push": "turbo run db:push -F @web3-university/db --",
+    "db:studio": "turbo run db:studio -F @web3-university/db --",
+    "db:generate": "turbo run db:generate -F @web3-university/db --",
+    "db:migrate": "turbo run db:migrate -F @web3-university/db --",
+    "env:generate": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/server/ && varlock codegen --path ./apps/native/ && varlock codegen --path ./packages/db/",
+    "postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/server/ && varlock codegen --path ./apps/native/ && varlock codegen --path ./packages/db/",
+    "auth:generate": "cd apps/server && pnpm run auth:generate",
+    "check": "ultracite check",
+    "fix": "ultracite fix"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "catalog:",
+    "@web3-university/config": "workspace:*",
+    "turbo": "^2.11.14",
+    "typescript": "^6.0.3",
+    "ultracite": "8.3.2",
+    "varlock": "catalog:"
+  },
+  "packageManager": "pnpm@12.26.0"
+}

@@ -1,0 +1,3 @@
+{
+  "extends": "@web3-university/config/tsconfig.base.json"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@web3-university/api",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@trpc/client": "catalog:",
+    "@trpc/server": "catalog:",
+    "@web3-university/auth": "workspace:*",
+    "@web3-university/db": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@web3-university/config": "workspace:*",
+    "typescript": "^6.0.3"
+  }
+}
