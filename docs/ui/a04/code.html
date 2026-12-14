@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIMOR University — 合约参数与风控配置 (A04)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F5E4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF4F1',
+        'on-success-container': '#134234',
+        'warning': '#8C5319',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#F9F1E8',
+        'on-warning-container': '#5E350B',
+        'light-primary': '#191B21',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E3037',
+        'light-on-primary-container': '#E2E2EA',
+        'light-secondary': '#3D414A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAECEF',
+        'light-on-secondary-container': '#1E2026',
+        'light-tertiary': '#4B4E58',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E5E7EB',
+        'light-on-tertiary-container': '#1F2128',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#181B25',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D7D9E7',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EBEDFB',
+        'light-surface-container-high': '#E5E7F5',
+        'light-surface-container-highest': '#E0E2F0',
+        'light-on-surface': '#181B25',
+        'light-surface-variant': '#E3E2E7',
+        'light-on-surface-variant': '#46464B',
+        'light-outline': '#76777B',
+        'light-outline-variant': '#C7C6CB',
+        'light-inverse-surface': '#2D303B',
+        'light-inverse-on-surface': '#EEF0FE',
+        'light-inverse-primary': '#C5C6CE',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#E2E2EA',
+        'dark-on-primary': '#191B21',
+        'dark-primary-container': '#2E3037',
+        'dark-on-primary-container': '#E2E2EA',
+        'dark-secondary': '#AAC7FF',
+        'dark-on-secondary': '#002F65',
+        'dark-secondary-container': '#005CBA',
+        'dark-on-secondary-container': '#DFE8FF',
+        'dark-tertiary': '#B8C3FF',
+        'dark-on-tertiary': '#002388',
+        'dark-tertiary-container': '#001252',
+        'dark-on-tertiary-container': '#DDE1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#10131D',
+        'dark-on-background': '#E0E2F0',
+        'dark-surface': '#10131D',
+        'dark-surface-dim': '#10131D',
+        'dark-surface-bright': '#363944',
+        'dark-surface-container-lowest': '#0A0E17',
+        'dark-surface-container-low': '#181B25',
+        'dark-surface-container': '#1C1F29',
+        'dark-surface-container-high': '#262A34',
+        'dark-surface-container-highest': '#31343F',
+        'dark-on-surface': '#E0E2F0',
+        'dark-surface-variant': '#46464B',
+        'dark-on-surface-variant': '#C7C6CB',
+        'dark-outline': '#909095',
+        'dark-outline-variant': '#46464B',
+        'dark-inverse-surface': '#E0E2F0',
+        'dark-inverse-on-surface': '#2D303B',
+        'dark-inverse-primary': '#5D5E65',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Rubik:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes ambientDrift {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(22px, -16px) scale(1.05); }
+    }
+    .ambient-orb { animation: ambientDrift 16s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+
+  <div class="min-h-[1024px] flex relative overflow-x-hidden bg-gradient-to-br from-light-secondary-container/35 via-light-surface to-light-surface-container-low/70" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Ambient Dynamic Background Orbs -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+      <div class="ambient-orb absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-light-secondary-container/55 blur-3xl"></div>
+      <div class="ambient-orb absolute bottom-0 left-1/3 w-96 h-96 rounded-full bg-light-surface-container-highest/65 blur-3xl" style="animation-delay: -8s;"></div>
+    </div>
+
+    <!-- Admin Console Left Sidebar (Shared Verbatim Shell) -->
+    <aside class="w-64 shrink-0 border-r border-light-outline-variant/40 backdrop-blur-xl bg-light-surface-container-lowest/75 flex flex-col justify-between p-gutter-md">
+      <div>
+        <div class="flex items-center gap-gutter-sm px-2 py-2 mb-gutter-lg">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <div>
+            <div data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">TIMOR Admin</div>
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-success">独立后台 · MFA 已验证</div>
+          </div>
+        </div>
+
+        <nav aria-label="管理端导航" class="flex flex-col gap-1">
+          <a href="../a01-admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">数据看板</span>
+          </a>
+          <a href="../a03-admin-reviews/AdminReviews.html" class="flex items-center justify-between px-gutter-md py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">审核队列</span>
+            </span>
+            <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">14</span>
+          </a>
+          <a href="../a01-admin-dashboard/AdminDashboard.html#pools" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">account_balance</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">资金池与对账</span>
+          </a>
+          <a href="./AdminSettings.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">合约与风控配置</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md rounded-xl bg-light-surface-container-low/90 border border-light-outline-variant/40">
+        <div data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">教务与风控管理员</div>
+        <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant mt-0.5">admin_ops_02</div>
+        <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-2">无权操作多签国库私钥，所有审核均写入审计日志。</div>
+      </div>
+    </aside>
+
+    <!-- Main Console Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Search & Chain Sync Bar -->
+      <header class="sticky top-0 z-30 px-gutter-xl py-gutter-md backdrop-blur-xl bg-light-surface-container-lowest/75 border-b border-light-outline-variant/40 flex items-center justify-between gap-gutter-md">
+        <div class="relative w-full max-w-md">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+          <input type="search" aria-label="检索配置项" placeholder="检索参数名称或合约地址..." class="w-full pl-10 pr-4 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant/50 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-secondary">
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/40">
+            <span class="inline-block w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">Block #19,482,104</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">12 秒前同步</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Settings Content -->
+      <main class="p-gutter-xl pb-24 flex flex-col gap-gutter-lg max-w-[1280px]">
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">合约参数与风控配置</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-1">管理 24 小时托管保护期、考试防刷阈值与多签资金池分配规则。</p>
+          </div>
+          <button type="button" onclick="proposeChange()" data-design-text-token="label-lg" class="px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change shrink-0">生成多签变更提案</button>
+        </div>
+
+        <!-- Multi-sig Governance Guard -->
+        <div class="p-gutter-md rounded-xl bg-warning-container text-on-warning-container flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">shield</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md">安全策略：核心资金池比例与国库多签地址为只读锁定状态；风控阈值修改需经 3/5 多签管理员复核后方可在链上生效。</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+
+          <!-- Escrow & Refund Rules -->
+          <section class="p-gutter-lg rounded-xl backdrop-blur-xl bg-light-surface-container-lowest/85 border border-light-outline-variant/40 shadow-sm flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">托管与售后风控阈值</h2>
+
+            <div class="flex items-center justify-between gap-gutter-md py-2 border-b border-light-outline-variant/25">
+              <div>
+                <div data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">购课保护期时长</div>
+                <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">入块后资金锁定期限</div>
+              </div>
+              <input type="text" value="24 小时" class="w-28 text-right rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-1.5 font-mono text-mono-md text-light-on-surface tabular-nums">
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md py-2 border-b border-light-outline-variant/25">
+              <div>
+                <div data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">自助退款进度上限</div>
+                <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">超过该必修进度不可自助退费</div>
+              </div>
+              <input type="text" value="10%" class="w-28 text-right rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-1.5 font-mono text-mono-md text-light-on-surface tabular-nums">
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md py-2">
+              <div>
+                <div data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">单钱包日申诉上限</div>
+                <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">防止恶意高频提交仲裁工单</div>
+              </div>
+              <input type="text" value="3 次/日" class="w-28 text-right rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-1.5 font-mono text-mono-md text-light-on-surface tabular-nums">
+            </div>
+          </section>
+
+          <!-- Exam & Anti-Cheat Rules -->
+          <section class="p-gutter-lg rounded-xl backdrop-blur-xl bg-light-surface-container-lowest/85 border border-light-outline-variant/40 shadow-sm flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">考核与防刷校验</h2>
+
+            <div class="flex items-center justify-between gap-gutter-md py-2 border-b border-light-outline-variant/25">
+              <div>
+                <div data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">默认结课及格分数</div>
+                <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">考试型课程铸造 NFT 的最低分</div>
+              </div>
+              <input type="text" value="80 分" class="w-28 text-right rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-1.5 font-mono text-mono-md text-light-on-surface tabular-nums">
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md py-2 border-b border-light-outline-variant/25">
+              <div>
+                <div data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">单日最大重考次数</div>
+                <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">每次抽题随机打乱题库顺序</div>
+              </div>
+              <input type="text" value="3 次" class="w-28 text-right rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-1.5 font-mono text-mono-md text-light-on-surface tabular-nums">
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md py-2">
+              <div>
+                <div data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">双端进度心跳间隔</div>
+                <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">播放器防倍速作弊同步周期</div>
+              </div>
+              <input type="text" value="30 秒" class="w-28 text-right rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-1.5 font-mono text-mono-md text-light-on-surface tabular-nums">
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Read-only Token Allocation Table -->
+        <section class="p-gutter-lg rounded-xl backdrop-blur-xl bg-light-surface-container-lowest/85 border border-light-outline-variant/40 shadow-sm">
+          <div class="flex items-center justify-between mb-gutter-md">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">链上资金池分配比例（多签锁定只读）</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">严格对应创世合约参数，任何修改需发起链上治理投票</p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">多签阈值 3/5</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-gutter-sm">
+            <div class="p-3 rounded-xl bg-light-surface-container-low text-center">
+              <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">讲师分成</div>
+              <div data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums mt-1">80%</div>
+            </div>
+            <div class="p-3 rounded-xl bg-light-surface-container-low text-center">
+              <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">讲师激励池</div>
+              <div data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums mt-1">15%</div>
+            </div>
+            <div class="p-3 rounded-xl bg-light-surface-container-low text-center">
+              <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">学员奖励池</div>
+              <div data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums mt-1">15%</div>
+            </div>
+            <div class="p-3 rounded-xl bg-light-surface-container-low text-center">
+              <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">平台生态</div>
+              <div data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums mt-1">10%</div>
+            </div>
+            <div class="p-3 rounded-xl bg-light-surface-container-low text-center">
+              <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">风险储备</div>
+              <div data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums mt-1">10%</div>
+            </div>
+            <div class="p-3 rounded-xl bg-light-surface-container-low text-center">
+              <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">常规活动</div>
+              <div data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums mt-1">3%</div>
+            </div>
+            <div class="p-3 rounded-xl bg-light-surface-container-low text-center">
+              <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">邀请奖励</div>
+              <div data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums mt-1">2%</div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <div id="settingsToast" hidden class="fixed bottom-6 right-6 z-50 max-w-sm px-gutter-lg py-3 rounded-full bg-light-inverse-surface text-light-inverse-on-surface shadow-lg flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md">已生成多签参数变更提案 #PROP-2026-19，等待另外 2 位管理员签名</span>
+    </div>
+
+  </div>
+
+  <script>
+    let t;
+    function proposeChange() {
+      const el = document.getElementById('settingsToast');
+      el.hidden = false;
+      clearTimeout(t);
+      t = setTimeout(() => { el.hidden = true; }, 3500);
+    }
+  </script>
+
+
+</body></html>

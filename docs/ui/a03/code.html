@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIMOR University — 教务与风控审核队列 (A03)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F5E4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF4F1',
+        'on-success-container': '#134234',
+        'warning': '#8C5319',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#F9F1E8',
+        'on-warning-container': '#5E350B',
+        'light-primary': '#191B21',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E3037',
+        'light-on-primary-container': '#E2E2EA',
+        'light-secondary': '#3D414A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAECEF',
+        'light-on-secondary-container': '#1E2026',
+        'light-tertiary': '#4B4E58',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E5E7EB',
+        'light-on-tertiary-container': '#1F2128',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#181B25',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D7D9E7',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EBEDFB',
+        'light-surface-container-high': '#E5E7F5',
+        'light-surface-container-highest': '#E0E2F0',
+        'light-on-surface': '#181B25',
+        'light-surface-variant': '#E3E2E7',
+        'light-on-surface-variant': '#46464B',
+        'light-outline': '#76777B',
+        'light-outline-variant': '#C7C6CB',
+        'light-inverse-surface': '#2D303B',
+        'light-inverse-on-surface': '#EEF0FE',
+        'light-inverse-primary': '#C5C6CE',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#E2E2EA',
+        'dark-on-primary': '#191B21',
+        'dark-primary-container': '#2E3037',
+        'dark-on-primary-container': '#E2E2EA',
+        'dark-secondary': '#AAC7FF',
+        'dark-on-secondary': '#002F65',
+        'dark-secondary-container': '#005CBA',
+        'dark-on-secondary-container': '#DFE8FF',
+        'dark-tertiary': '#B8C3FF',
+        'dark-on-tertiary': '#002388',
+        'dark-tertiary-container': '#001252',
+        'dark-on-tertiary-container': '#DDE1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#10131D',
+        'dark-on-background': '#E0E2F0',
+        'dark-surface': '#10131D',
+        'dark-surface-dim': '#10131D',
+        'dark-surface-bright': '#363944',
+        'dark-surface-container-lowest': '#0A0E17',
+        'dark-surface-container-low': '#181B25',
+        'dark-surface-container': '#1C1F29',
+        'dark-surface-container-high': '#262A34',
+        'dark-surface-container-highest': '#31343F',
+        'dark-on-surface': '#E0E2F0',
+        'dark-surface-variant': '#46464B',
+        'dark-on-surface-variant': '#C7C6CB',
+        'dark-outline': '#909095',
+        'dark-outline-variant': '#46464B',
+        'dark-inverse-surface': '#E0E2F0',
+        'dark-inverse-on-surface': '#2D303B',
+        'dark-inverse-primary': '#5D5E65',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Rubik:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+
+  <div class="min-h-[1024px] flex bg-gradient-to-br from-light-secondary-container/35 via-light-surface to-light-surface-container-low/70" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Console Left Sidebar (Shared Verbatim Shell) -->
+    <aside class="w-64 shrink-0 border-r border-light-outline-variant/40 backdrop-blur-xl bg-light-surface-container-lowest/75 flex flex-col justify-between p-gutter-md">
+      <div>
+        <div class="flex items-center gap-gutter-sm px-2 py-2 mb-gutter-lg">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <div>
+            <div data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">TIMOR Admin</div>
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-success">独立后台 · MFA 已验证</div>
+          </div>
+        </div>
+
+        <nav aria-label="管理端导航" class="flex flex-col gap-1">
+          <a href="../a01-admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">数据看板</span>
+          </a>
+          <a href="./AdminReviews.html" aria-current="page" class="flex items-center justify-between px-gutter-md py-2.5 rounded-lg bg-light-primary text-light-on-primary">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">审核队列</span>
+            </span>
+            <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums">14</span>
+          </a>
+          <a href="../a01-admin-dashboard/AdminDashboard.html#pools" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">account_balance</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">资金池与对账</span>
+          </a>
+          <a href="../a01-admin-dashboard/AdminDashboard.html#reconciliation" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">合约与风控日志</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md rounded-xl bg-light-surface-container-low/90 border border-light-outline-variant/40">
+        <div data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">教务与风控管理员</div>
+        <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant mt-0.5">admin_ops_02</div>
+        <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-2">无权操作多签国库私钥，所有审核均写入审计日志。</div>
+      </div>
+    </aside>
+
+    <!-- Main Console Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Search & Chain Sync Bar -->
+      <header class="sticky top-0 z-30 px-gutter-xl py-gutter-md backdrop-blur-xl bg-light-surface-container-lowest/75 border-b border-light-outline-variant/40 flex items-center justify-between gap-gutter-md">
+        <div class="relative w-full max-w-md">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+          <input type="search" aria-label="检索工单" placeholder="检索工单号、courseId 或申诉人地址..." class="w-full pl-10 pr-4 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant/50 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-secondary">
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/40">
+            <span class="inline-block w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">Block #19,482,104</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">12 秒前同步</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Review Queue Content -->
+      <main class="p-gutter-xl pb-24 flex flex-col gap-gutter-lg max-w-[1280px]">
+
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">教务与风控审核队列</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-1">严格核验不可变版本快照、申请前后学习进度变化与管理员防冲突守卫。</p>
+        </div>
+
+        <!-- Queue Tabs -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="审核队列分类">
+          <button type="button" onclick="switchQueue(&#39;appeal&#39;, this)" class="queue-tab px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">特殊售后申诉 (4)</button>
+          <button type="button" onclick="switchQueue(&#39;course&#39;, this)" class="queue-tab px-4 py-2 rounded-full bg-light-surface-container-lowest/85 border border-light-outline-variant/50 text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md" data-design-text-token="label-md">课程上架审核 (6)</button>
+          <button type="button" onclick="switchQueue(&#39;instructor&#39;, this)" class="queue-tab px-4 py-2 rounded-full bg-light-surface-container-lowest/85 border border-light-outline-variant/50 text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md" data-design-text-token="label-md">讲师入驻审核 (4)</button>
+        </div>
+
+        <!-- Master-Detail Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left Queue List (5 cols) -->
+          <section aria-label="待审工单列表" class="lg:col-span-5 flex flex-col gap-gutter-sm">
+
+            <!-- Item 1 (Selected) -->
+            <button type="button" onclick="selectTicket(&#39;APL-2026-091&#39;, this)" class="ticket-item text-left p-gutter-md rounded-xl backdrop-blur-xl bg-light-surface-container-lowest border-2 border-light-primary shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#APL-2026-091</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">特殊售后申诉</span>
+              </div>
+              <div data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">CRS-1042 (v2.1) · 音画同步异常退费申请</div>
+              <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">学员 0x3c...9a · 购买已超 24h · 待认领裁决</div>
+            </button>
+
+            <!-- Item 2 -->
+            <button type="button" onclick="selectTicket(&#39;CRS-1089-REV&#39;, this)" class="ticket-item text-left p-gutter-md rounded-xl backdrop-blur-xl bg-light-surface-container-lowest/75 border border-light-outline-variant/40 hover:bg-light-surface-container-lowest transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#CRS-1089-REV</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">课程上架审核</span>
+              </div>
+              <div data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">零知识证明与 ZK-Rollup 工程导论 (v1.0)</div>
+              <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">讲师 0x7F3A...9C12 · 2 小时前提交</div>
+            </button>
+
+            <!-- Item 3 (Conflict Guard Example) -->
+            <button type="button" onclick="selectTicket(&#39;INS-2026-044&#39;, this)" class="ticket-item text-left p-gutter-md rounded-xl backdrop-blur-xl bg-light-surface-container-lowest/75 border border-light-outline-variant/40 hover:bg-light-surface-container-lowest transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">#INS-2026-044</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">已由他人锁定</span>
+              </div>
+              <div data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">讲师入驻资质核验 · Dr. Lin Wei</div>
+              <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">admin_ops_01 正在审核中（防重复处理保护）</div>
+            </button>
+
+          </section>
+
+          <!-- Right Detail Inspection Drawer (7 cols) -->
+          <section aria-label="审核详情面板" class="lg:col-span-7 p-gutter-lg rounded-xl backdrop-blur-xl bg-light-surface-container-lowest/90 border border-light-outline-variant/40 shadow-sm flex flex-col gap-gutter-lg">
+
+            <div class="flex flex-wrap items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant/30">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span id="detailId" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">#APL-2026-091</span>
+                  <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">防冲突校验通过 · 可裁决</span>
+                </div>
+                <h2 id="detailTitle" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface mt-1">CRS-1042 (v2.1) · 音画同步异常退费申请</h2>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">金额: 180.00 TIMOR</span>
+            </div>
+
+            <!-- Progress Snapshot vs Current Progress -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant/30">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">申诉发起时进度快照</span>
+                <div class="mt-2 flex items-baseline gap-2">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">15%</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">第 2 讲 / 共 12 讲</span>
+                </div>
+              </div>
+
+              <div class="p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant/30">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">当前实时学习进度</span>
+                <div class="mt-2 flex items-baseline gap-2">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">15%</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">未继续刷课 · 符合核查条件</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Immutable Evidence & Version Snapshot -->
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-low/70 border border-light-outline-variant/30">
+              <div data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mb-1.5">不可变版本与存证摘要</div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">购买版本：CRS-1042 v2.1 (IPFS Hash: QmX9...3kL1)。学员上传第 2 讲 14:20 处音画不同步录屏凭证，技术核验确认该分片转码存在 3.2 秒延迟，已超过 24 小时自助退费窗口，需人工裁决从风险储备池垫付退回 180 TIMOR 并回收课程权限。</p>
+            </div>
+
+            <!-- Mandatory Reason & Action Bar -->
+            <div class="flex flex-col gap-gutter-sm">
+              <label for="reviewReason" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">审核结论与必填理由（将写入链上审计日志）</label>
+              <textarea id="reviewReason" rows="3" placeholder="请输入同意退费/上架或驳回的具体依据（必填）..." class="w-full rounded-xl bg-light-surface-container-low border border-light-outline-variant/60 p-gutter-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-secondary"></textarea>
+
+              <div class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-sm">
+                <button type="button" onclick="submitDecision(&#39;reject&#39;)" data-design-text-token="label-lg" class="px-gutter-lg py-2.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">驳回申请</button>
+                <button type="button" onclick="submitDecision(&#39;approve&#39;)" data-design-text-token="label-lg" class="px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">通过并执行上链</button>
+              </div>
+            </div>
+
+          </section>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Decision Feedback Toast -->
+    <div id="adminToast" hidden class="fixed bottom-6 right-6 z-50 max-w-sm px-gutter-lg py-3 rounded-full bg-light-inverse-surface text-light-inverse-on-surface shadow-lg flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">gavel</span>
+      <span id="adminToastText" data-design-text-token="label-md" class="font-label text-label-md"></span>
+    </div>
+
+  </div>
+
+  <script>
+    function switchQueue(type, btn) {
+      document.querySelectorAll('.queue-tab').forEach(t => {
+        t.className = 'queue-tab px-4 py-2 rounded-full bg-light-surface-container-lowest/85 border border-light-outline-variant/50 text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md';
+      });
+      btn.className = 'queue-tab px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md';
+    }
+
+    function selectTicket(id, btn) {
+      document.querySelectorAll('.ticket-item').forEach(item => {
+        item.className = 'ticket-item text-left p-gutter-md rounded-xl backdrop-blur-xl bg-light-surface-container-lowest/75 border border-light-outline-variant/40 hover:bg-light-surface-container-lowest transition-colors duration-state-change';
+      });
+      btn.className = 'ticket-item text-left p-gutter-md rounded-xl backdrop-blur-xl bg-light-surface-container-lowest border-2 border-light-primary shadow-sm';
+      document.getElementById('detailId').textContent = '#' + id;
+    }
+
+    let toastTimer;
+    function submitDecision(action) {
+      const reason = document.getElementById('reviewReason').value.trim();
+      const toast = document.getElementById('adminToast');
+      const text = document.getElementById('adminToastText');
+      if (!reason) {
+        text.textContent = '请先填写审核结论与具体依据后再提交';
+      } else {
+        text.textContent = action === 'approve'
+          ? '已通过并写入审计日志，正在同步至链上合约'
+          : '已驳回并通知申请人，理由已存档';
+      }
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 3200);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S03 课程详情 — TIMOR University</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F5E4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF4F1',
+        'on-success-container': '#134234',
+        'warning': '#8C5319',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#F9F1E8',
+        'on-warning-container': '#5E350B',
+        'light-primary': '#191B21',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E3037',
+        'light-on-primary-container': '#E2E2EA',
+        'light-secondary': '#3D414A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAECEF',
+        'light-on-secondary-container': '#1E2026',
+        'light-tertiary': '#4B4E58',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E5E7EB',
+        'light-on-tertiary-container': '#1F2128',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#181B25',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D7D9E7',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EBEDFB',
+        'light-surface-container-high': '#E5E7F5',
+        'light-surface-container-highest': '#E0E2F0',
+        'light-on-surface': '#181B25',
+        'light-surface-variant': '#E3E2E7',
+        'light-on-surface-variant': '#46464B',
+        'light-outline': '#76777B',
+        'light-outline-variant': '#C7C6CB',
+        'light-inverse-surface': '#2D303B',
+        'light-inverse-on-surface': '#EEF0FE',
+        'light-inverse-primary': '#C5C6CE',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#E2E2EA',
+        'dark-on-primary': '#191B21',
+        'dark-primary-container': '#2E3037',
+        'dark-on-primary-container': '#E2E2EA',
+        'dark-secondary': '#AAC7FF',
+        'dark-on-secondary': '#002F65',
+        'dark-secondary-container': '#005CBA',
+        'dark-on-secondary-container': '#DFE8FF',
+        'dark-tertiary': '#B8C3FF',
+        'dark-on-tertiary': '#002388',
+        'dark-tertiary-container': '#001252',
+        'dark-on-tertiary-container': '#DDE1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#10131D',
+        'dark-on-background': '#E0E2F0',
+        'dark-surface': '#10131D',
+        'dark-surface-dim': '#10131D',
+        'dark-surface-bright': '#363944',
+        'dark-surface-container-lowest': '#0A0E17',
+        'dark-surface-container-low': '#181B25',
+        'dark-surface-container': '#1C1F29',
+        'dark-surface-container-high': '#262A34',
+        'dark-surface-container-highest': '#31343F',
+        'dark-on-surface': '#E0E2F0',
+        'dark-surface-variant': '#46464B',
+        'dark-on-surface-variant': '#C7C6CB',
+        'dark-outline': '#909095',
+        'dark-outline-variant': '#46464B',
+        'dark-inverse-surface': '#E0E2F0',
+        'dark-inverse-on-surface': '#2D303B',
+        'dark-inverse-primary': '#5D5E65',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Rubik:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col bg-gradient-to-b from-light-secondary-container/40 via-light-surface to-light-surface-container-low/60 pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Mobile Header -->
+    <header class="sticky top-0 z-40 px-gutter-md pt-gutter-sm">
+      <div class="h-12 px-gutter-sm rounded-full backdrop-blur-xl bg-light-surface-container-lowest/80 border border-light-outline-variant/40 shadow-sm flex items-center justify-between gap-gutter-sm">
+        <a href="../s01-course-marketplace/CourseMarketplace.html" aria-label="返回选课广场" class="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-light-surface-container-low text-light-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">课程详情</span>
+        <button type="button" aria-label="分享课程" class="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-light-surface-container-low text-light-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">ios_share</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-md pt-gutter-md flex flex-col gap-gutter-lg max-w-md mx-auto w-full">
+
+      <!-- Course Visual & Floating Glass Mode Pill -->
+      <div class="relative rounded-xl overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant/50 shadow-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmpw1MQMWlOHedRVf3PqGiej7x9j0DJuN478QGPKojAfC9pIO5gFLPdmBnaAw0RwPJ4TShrpg_4z7-EUWQIgNh2yBB9hjTrwNtwMc7nGt3kvDDjPiRnmQsAZKKXmwL-hC0Dtaluofxih68290Hh4USyZ2UMf4BG2T4AnzFhAU-Xy6-aAxBq9fBpAIjuFKZd9gY1sLgQPywSdGy3nXoWNM23QJ-XAtkBvKPlBFYQj3nqVM4mTJofeSrOFVVpSRWJGv2JsM" alt="EVM 智能合约安全与审计实战" class="w-full h-52 object-cover">
+        <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-xl bg-light-surface-container-lowest/85 border border-light-surface-container-lowest text-light-on-surface font-label text-label-sm shadow-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">quiz</span>
+          <span data-design-text-token="label-sm">考试结课 · 80分及格</span>
+        </span>
+      </div>
+
+      <!-- Title & Instructor -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">课程编号 #101 · 版本 v2.1</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">12 课时 · 240 分钟必修</span>
+        </div>
+        <h1 data-design-text-token="display-md-mobile" class="font-display text-display-md-mobile text-light-on-surface text-balance">EVM 智能合约安全与审计实战</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          讲师：陈明远（认证讲师）· 深入重入攻击、托管状态机与资金守恒校验，完成必修内容并通过线上抽题考试即可铸造链上证书。
+        </p>
+      </section>
+
+      <!-- Protection, Price & Reward Bento -->
+      <section class="backdrop-blur-xl bg-light-surface-container-lowest/85 rounded-xl border border-light-outline-variant/50 p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant/40">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">课程固定标价</span>
+          <span data-design-text-token="headline-md" class="font-mono text-headline-md text-light-on-surface tabular-nums">1,000 TIMOR</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="bg-light-surface-container-low rounded-DEFAULT p-3 flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">24 小时保护期</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">进度 &lt; 10% 且未完课可退</span>
+          </div>
+          <div class="bg-light-surface-container-low rounded-DEFAULT p-3 flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">完课激励上限</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">最高 15 TIMOR</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">workspace_premium</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">结课后由平台代付 Gas 铸造 ERC-721 证书（不可跨版本改判）</span>
+        </div>
+      </section>
+
+      <!-- Syllabus / Chapters -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">课程目录</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">试看不计入付费进度</span>
+        </div>
+
+        <div class="backdrop-blur-xl bg-light-surface-container-lowest/85 rounded-xl border border-light-outline-variant/50 divide-y divide-light-outline-variant/40">
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">play_circle</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">01. 智能合约安全模型导论</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">视频 · 12:30</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">免费试看</span>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">lock</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">02. 重入攻击与 Checks-Effects-Interactions</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">视频 · 40:00 · 覆盖率 ≥ 90% 达标</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">必修</span>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">article</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">03. 资金托管合约状态机与防重入</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">图文 · 预计 10 分钟</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">必修</span>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">quiz</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">结课考试：30 题随机抽 10 题</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">80 分及格 · 每日最多 3 次</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">考核</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Frosted Bottom Action Dock -->
+    <footer class="fixed bottom-0 inset-x-0 z-40 p-gutter-md">
+      <div class="max-w-md mx-auto rounded-full backdrop-blur-xl bg-light-surface-container-lowest/85 border border-light-outline-variant/50 px-gutter-md py-2.5 shadow-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col pl-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">实付金额</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">1,000 TIMOR</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../s10-course-player/CoursePlayer.html" class="px-gutter-md py-2.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant/60 font-label text-label-md">
+            <span data-design-text-token="label-md">试看</span>
+          </a>
+          <a href="../s06-order-checkout/OrderCheckout.html" class="px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">立即购课</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIMOR University — 讲师学员进度与收入 (T06)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F5E4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF4F1',
+        'on-success-container': '#134234',
+        'warning': '#8C5319',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#F9F1E8',
+        'on-warning-container': '#5E350B',
+        'light-primary': '#191B21',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E3037',
+        'light-on-primary-container': '#E2E2EA',
+        'light-secondary': '#3D414A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAECEF',
+        'light-on-secondary-container': '#1E2026',
+        'light-tertiary': '#4B4E58',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E5E7EB',
+        'light-on-tertiary-container': '#1F2128',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#181B25',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D7D9E7',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EBEDFB',
+        'light-surface-container-high': '#E5E7F5',
+        'light-surface-container-highest': '#E0E2F0',
+        'light-on-surface': '#181B25',
+        'light-surface-variant': '#E3E2E7',
+        'light-on-surface-variant': '#46464B',
+        'light-outline': '#76777B',
+        'light-outline-variant': '#C7C6CB',
+        'light-inverse-surface': '#2D303B',
+        'light-inverse-on-surface': '#EEF0FE',
+        'light-inverse-primary': '#C5C6CE',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#E2E2EA',
+        'dark-on-primary': '#191B21',
+        'dark-primary-container': '#2E3037',
+        'dark-on-primary-container': '#E2E2EA',
+        'dark-secondary': '#AAC7FF',
+        'dark-on-secondary': '#002F65',
+        'dark-secondary-container': '#005CBA',
+        'dark-on-secondary-container': '#DFE8FF',
+        'dark-tertiary': '#B8C3FF',
+        'dark-on-tertiary': '#002388',
+        'dark-tertiary-container': '#001252',
+        'dark-on-tertiary-container': '#DDE1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#10131D',
+        'dark-on-background': '#E0E2F0',
+        'dark-surface': '#10131D',
+        'dark-surface-dim': '#10131D',
+        'dark-surface-bright': '#363944',
+        'dark-surface-container-lowest': '#0A0E17',
+        'dark-surface-container-low': '#181B25',
+        'dark-surface-container': '#1C1F29',
+        'dark-surface-container-high': '#262A34',
+        'dark-surface-container-highest': '#31343F',
+        'dark-on-surface': '#E0E2F0',
+        'dark-surface-variant': '#46464B',
+        'dark-on-surface-variant': '#C7C6CB',
+        'dark-outline': '#909095',
+        'dark-outline-variant': '#46464B',
+        'dark-inverse-surface': '#E0E2F0',
+        'dark-inverse-on-surface': '#2D303B',
+        'dark-inverse-primary': '#5D5E65',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Rubik:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+
+  <div class="min-h-[1024px] flex flex-col relative overflow-x-hidden bg-gradient-to-b from-light-secondary-container/40 via-light-surface to-light-surface-container-low/60" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Instructor Studio Top Navigation Bar (Shared Verbatim Shell) -->
+    <header class="sticky top-0 z-40 pt-gutter-md px-gutter-md md:px-page-margin">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-lg h-14 rounded-full backdrop-blur-xl bg-light-surface-container-lowest/80 border border-light-outline-variant/40 shadow-sm flex items-center justify-between gap-gutter-md">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-md">
+          <a href="../s01-course-marketplace/CourseMarketplace.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-full">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary shadow-sm">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">school</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tracking-tight">TIMOR Studio</span>
+          </a>
+          <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">讲师工作台</span>
+        </div>
+
+        <!-- Role Switcher -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="inline-flex items-center p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant/50" role="group" aria-label="身份视图切换">
+            <button type="button" data-design-text-token="label-md" class="px-3.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md shadow-sm">讲师视图</button>
+            <a href="../s01-course-marketplace/CourseMarketplace.html" data-design-text-token="label-md" class="px-3.5 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">学员视图</a>
+          </div>
+
+          <div class="hidden md:inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full backdrop-blur-md bg-light-surface-container-low/80 border border-light-outline-variant/40">
+            <span class="inline-block w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">0x7F3A...9C12</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Studio Layout -->
+    <div class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col lg:flex-row gap-gutter-xl">
+
+      <!-- Left Studio Rail (Shared Verbatim Shell) -->
+      <aside class="w-full lg:w-60 shrink-0">
+        <nav aria-label="讲师工作台导航" class="p-gutter-sm rounded-xl backdrop-blur-xl bg-light-surface-container-lowest/75 border border-light-outline-variant/40 shadow-sm flex lg:flex-col gap-1 overflow-x-auto">
+          <a href="../t02-instructor-courses/InstructorCourses.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">library_books</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">课程管理</span>
+          </a>
+          <a href="./InstructorAnalytics.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg bg-light-primary text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">学员与收入</span>
+          </a>
+          <a href="../t02-instructor-courses/InstructorCourses.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">新建课程</span>
+          </a>
+          <a href="../t02-instructor-courses/InstructorCourses.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">版本审核记录</span>
+          </a>
+        </nav>
+
+        <!-- Strict Data Isolation Notice -->
+        <div class="mt-gutter-md p-gutter-md rounded-xl backdrop-blur-md bg-light-surface-container-low/80 border border-light-outline-variant/40 hidden lg:block">
+          <div class="flex items-center gap-gutter-xs mb-1.5">
+            <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">数据权限隔离</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">仅展示你名下课程的学员学习进度与分账明细，已自动隐藏学员私密钱包资产与邀请关系。</p>
+        </div>
+      </aside>
+
+      <!-- Primary Content -->
+      <main class="flex-1 min-w-0 flex flex-col gap-gutter-lg">
+
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">学员进度与收入</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-1">实时追踪名下课程分账明细、24 小时托管结算状态与学员完课考核结果。</p>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <label for="courseFilter" class="sr-only">选择课程范围</label>
+            <select id="courseFilter" class="rounded-full px-4 py-2 bg-light-surface-container-lowest/85 border border-light-outline-variant/60 font-label text-label-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-secondary">
+              <option>全部名下课程 (4 门)</option>
+              <option>CRS-1042 · Solidity 智能合约安全审计实战</option>
+              <option>CRS-1018 · DeFi 流动性协议与做市机制设计</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 4 Income Breakdown Cards -->
+        <section aria-label="收入构成概览" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+          <div class="p-gutter-lg rounded-xl backdrop-blur-xl bg-light-surface-container-lowest/80 border border-light-outline-variant/40 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">销售分成 (80%)</span>
+              <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">payments</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-1.5">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">75,264</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">TIMOR</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">已过 24h 保护期自动分账</p>
+          </div>
+
+          <div class="p-gutter-lg rounded-xl backdrop-blur-xl bg-light-surface-container-lowest/80 border border-light-outline-variant/40 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">额外销售激励 (2% 池)</span>
+              <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">trending_up</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-1.5">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">1,881.6</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">TIMOR</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">随课程完课与好评率发放</p>
+          </div>
+
+          <div class="p-gutter-lg rounded-xl backdrop-blur-xl bg-light-surface-container-lowest/80 border border-light-outline-variant/40 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">固定发课补贴</span>
+              <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">workspace_premium</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-1.5">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">1,200</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">TIMOR</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">独立 24,000 TIMOR 补贴池</p>
+          </div>
+
+          <div class="p-gutter-lg rounded-xl backdrop-blur-xl bg-light-surface-container-lowest/80 border border-light-outline-variant/40 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">待结算 (24h 托管)</span>
+              <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">schedule</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-1.5">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">1,440</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">TIMOR</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-warning mt-1">10 笔订单保护期倒计时中</p>
+          </div>
+        </section>
+
+        <!-- Settlement Ledger Table -->
+        <section class="rounded-xl backdrop-blur-xl bg-light-surface-container-lowest/85 border border-light-outline-variant/40 shadow-sm overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/40 flex items-center justify-between">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">链上结算流水</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">按课款 80% 分成、2% 额外激励与固定补贴拆分列示</p>
+            </div>
+            <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">最近 5 笔</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant/30 bg-light-surface-container-low/60">
+                  <th data-design-text-token="label-md" class="py-3 px-gutter-lg font-label text-label-md text-light-on-surface-variant">课程 / 类型</th>
+                  <th data-design-text-token="label-md" class="py-3 px-gutter-md font-label text-label-md text-light-on-surface-variant">金额 (TIMOR)</th>
+                  <th data-design-text-token="label-md" class="py-3 px-gutter-md font-label text-label-md text-light-on-surface-variant">结算状态</th>
+                  <th data-design-text-token="label-md" class="py-3 px-gutter-lg font-label text-label-md text-light-on-surface-variant">链上交易哈希 (Tx Hash)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant/25">
+                <tr>
+                  <td class="py-3.5 px-gutter-lg">
+                    <div data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">CRS-1042 · 销售分成 (80%)</div>
+                    <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">订单 #ORD-98412 · 2026-12-14 08:20</div>
+                  </td>
+                  <td data-design-text-token="mono-md" class="py-3.5 px-gutter-md font-mono text-mono-md text-light-on-surface tabular-nums">+144.00</td>
+                  <td class="py-3.5 px-gutter-md">
+                    <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">待结算 · 剩 18h</span>
+                  </td>
+                  <td data-design-text-token="mono-sm" class="py-3.5 px-gutter-lg font-mono text-mono-sm text-light-on-surface-variant">托管合约锁定中</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-gutter-lg">
+                    <div data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">CRS-1042 · 销售分成 (80%) + 额外激励 (2%)</div>
+                    <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">订单 #ORD-98301 · 2026-12-13 06:12</div>
+                  </td>
+                  <td data-design-text-token="mono-md" class="py-3.5 px-gutter-md font-mono text-mono-md text-light-on-surface tabular-nums">+147.60</td>
+                  <td class="py-3.5 px-gutter-md">
+                    <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">已结算</span>
+                  </td>
+                  <td data-design-text-token="mono-sm" class="py-3.5 px-gutter-lg font-mono text-mono-sm text-light-secondary">0x9a2f...4e81</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-gutter-lg">
+                    <div data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">CRS-1018 · 固定发课补贴 (独立池)</div>
+                    <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">首次上架审核通过发放 · 2026-12-10</div>
+                  </td>
+                  <td data-design-text-token="mono-md" class="py-3.5 px-gutter-md font-mono text-mono-md text-light-on-surface tabular-nums">+600.00</td>
+                  <td class="py-3.5 px-gutter-md">
+                    <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">已结算</span>
+                  </td>
+                  <td data-design-text-token="mono-sm" class="py-3.5 px-gutter-lg font-mono text-mono-sm text-light-secondary">0x4b1c...7d20</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Student Progress Table (Anonymized & Scoped) -->
+        <section class="rounded-xl backdrop-blur-xl bg-light-surface-container-lowest/85 border border-light-outline-variant/40 shadow-sm overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/40 flex items-center justify-between">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">名下课程学员进度</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">已脱敏显示学员标识、锁定版本、必修进度与结课考核状态</p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant/30 bg-light-surface-container-low/60">
+                  <th data-design-text-token="label-md" class="py-3 px-gutter-lg font-label text-label-md text-light-on-surface-variant">学员 (脱敏)</th>
+                  <th data-design-text-token="label-md" class="py-3 px-gutter-md font-label text-label-md text-light-on-surface-variant">课程与锁定版本</th>
+                  <th data-design-text-token="label-md" class="py-3 px-gutter-md font-label text-label-md text-light-on-surface-variant">必修进度</th>
+                  <th data-design-text-token="label-md" class="py-3 px-gutter-md font-label text-label-md text-light-on-surface-variant">考核结果</th>
+                  <th data-design-text-token="label-md" class="py-3 px-gutter-lg font-label text-label-md text-light-on-surface-variant">完课与证书</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant/25">
+                <tr>
+                  <td class="py-3.5 px-gutter-lg">
+                    <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">STU-8821 (0x3c...9a)</div>
+                  </td>
+                  <td class="py-3.5 px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">CRS-1042</span>
+                    <span data-design-text-token="label-sm" class="ml-1.5 px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">v2.1</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-md">
+                    <div class="flex items-center gap-2">
+                      <div class="w-24 h-2 rounded-full bg-light-surface-container overflow-hidden">
+                        <div class="h-full bg-light-primary rounded-full" style="width: 100%"></div>
+                      </div>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">100%</span>
+                    </div>
+                  </td>
+                  <td data-design-text-token="body-md" class="py-3.5 px-gutter-md font-body text-body-md text-light-on-surface tabular-nums">88 分 · 通过</td>
+                  <td class="py-3.5 px-gutter-lg">
+                    <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">已完课 · 已铸造 NFT</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="py-3.5 px-gutter-lg">
+                    <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">STU-9045 (0x81...2f)</div>
+                  </td>
+                  <td class="py-3.5 px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">CRS-1042</span>
+                    <span data-design-text-token="label-sm" class="ml-1.5 px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">v2.1</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-md">
+                    <div class="flex items-center gap-2">
+                      <div class="w-24 h-2 rounded-full bg-light-surface-container overflow-hidden">
+                        <div class="h-full bg-light-primary rounded-full" style="width: 65%"></div>
+                      </div>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">65%</span>
+                    </div>
+                  </td>
+                  <td data-design-text-token="body-md" class="py-3.5 px-gutter-md font-body text-body-md text-light-on-surface-variant">未达到考试门槛</td>
+                  <td class="py-3.5 px-gutter-lg">
+                    <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">学习中</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="py-3.5 px-gutter-lg">
+                    <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">STU-7719 (0x5d...1e)</div>
+                  </td>
+                  <td class="py-3.5 px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">CRS-1018</span>
+                    <span data-design-text-token="label-sm" class="ml-1.5 px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">v1.4</span>
+                  </td>
+                  <td class="py-3.5 px-gutter-md">
+                    <div class="flex items-center gap-2">
+                      <div class="w-24 h-2 rounded-full bg-light-surface-container overflow-hidden">
+                        <div class="h-full bg-light-primary rounded-full" style="width: 100%"></div>
+                      </div>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">100%</span>
+                    </div>
+                  </td>
+                  <td data-design-text-token="body-md" class="py-3.5 px-gutter-md font-body text-body-md text-light-on-surface-variant">免试结课</td>
+                  <td class="py-3.5 px-gutter-lg">
+                    <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">已完课 · 已铸造 NFT</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+
+</body></html>

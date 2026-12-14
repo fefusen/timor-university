@@ -13,6 +13,7 @@
     "dev:native": "turbo run dev -F native --",
     "dev:web": "turbo run dev -F web --",
     "dev:server": "turbo run dev -F server --",
+    "test": "turbo run test",
     "db:push": "turbo run db:push -F @web3-university/db --",
     "db:studio": "turbo run db:studio -F @web3-university/db --",
     "db:generate": "turbo run db:generate -F @web3-university/db --",

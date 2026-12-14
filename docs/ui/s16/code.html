@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S16 邀请返佣与活动奖励 — TIMOR University</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F5E4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF4F1',
+        'on-success-container': '#134234',
+        'warning': '#8C5319',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#F9F1E8',
+        'on-warning-container': '#5E350B',
+        'light-primary': '#191B21',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E3037',
+        'light-on-primary-container': '#E2E2EA',
+        'light-secondary': '#3D414A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAECEF',
+        'light-on-secondary-container': '#1E2026',
+        'light-tertiary': '#4B4E58',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E5E7EB',
+        'light-on-tertiary-container': '#1F2128',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#181B25',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D7D9E7',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EBEDFB',
+        'light-surface-container-high': '#E5E7F5',
+        'light-surface-container-highest': '#E0E2F0',
+        'light-on-surface': '#181B25',
+        'light-surface-variant': '#E3E2E7',
+        'light-on-surface-variant': '#46464B',
+        'light-outline': '#76777B',
+        'light-outline-variant': '#C7C6CB',
+        'light-inverse-surface': '#2D303B',
+        'light-inverse-on-surface': '#EEF0FE',
+        'light-inverse-primary': '#C5C6CE',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#E2E2EA',
+        'dark-on-primary': '#191B21',
+        'dark-primary-container': '#2E3037',
+        'dark-on-primary-container': '#E2E2EA',
+        'dark-secondary': '#AAC7FF',
+        'dark-on-secondary': '#002F65',
+        'dark-secondary-container': '#005CBA',
+        'dark-on-secondary-container': '#DFE8FF',
+        'dark-tertiary': '#B8C3FF',
+        'dark-on-tertiary': '#002388',
+        'dark-tertiary-container': '#001252',
+        'dark-on-tertiary-container': '#DDE1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#10131D',
+        'dark-on-background': '#E0E2F0',
+        'dark-surface': '#10131D',
+        'dark-surface-dim': '#10131D',
+        'dark-surface-bright': '#363944',
+        'dark-surface-container-lowest': '#0A0E17',
+        'dark-surface-container-low': '#181B25',
+        'dark-surface-container': '#1C1F29',
+        'dark-surface-container-high': '#262A34',
+        'dark-surface-container-highest': '#31343F',
+        'dark-on-surface': '#E0E2F0',
+        'dark-surface-variant': '#46464B',
+        'dark-on-surface-variant': '#C7C6CB',
+        'dark-outline': '#909095',
+        'dark-outline-variant': '#46464B',
+        'dark-inverse-surface': '#E0E2F0',
+        'dark-inverse-on-surface': '#2D303B',
+        'dark-inverse-primary': '#5D5E65',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Rubik:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes ambientDrift {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(16px, -14px) scale(1.06); }
+    }
+    .ambient-orb { animation: ambientDrift 13s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col relative overflow-x-hidden bg-gradient-to-b from-light-secondary-container/40 via-light-surface to-light-surface-container-low/60 pb-12" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Ambient Dynamic Background Orbs -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+      <div class="ambient-orb absolute -top-16 -left-16 w-72 h-72 rounded-full bg-light-secondary-container/60 blur-3xl"></div>
+      <div class="ambient-orb absolute bottom-0 -right-16 w-72 h-72 rounded-full bg-light-surface-container-highest/70 blur-3xl" style="animation-delay: -6s;"></div>
+    </div>
+
+    <!-- Contextual Mobile Header -->
+    <header class="sticky top-0 z-40 px-gutter-md pt-gutter-sm">
+      <div class="h-12 px-gutter-sm rounded-full backdrop-blur-xl bg-light-surface-container-lowest/80 border border-light-outline-variant/40 shadow-sm flex items-center justify-between gap-gutter-sm">
+        <a href="../s14-student-assets/StudentAssets.html" aria-label="返回个人资产" class="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-light-surface-container-low text-light-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">邀请返佣与活动奖励</span>
+        <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">2% 奖励池</span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-md pt-gutter-md flex flex-col gap-gutter-lg max-w-md mx-auto w-full">
+
+      <!-- Invite Code Card -->
+      <section class="backdrop-blur-xl bg-light-surface-container-lowest/90 rounded-xl border border-light-outline-variant/50 p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">专属邀请码（独立 2% 邀请奖励池）</span>
+          <h1 data-design-text-token="headline-md" class="font-mono text-headline-md text-light-on-surface mt-1 tracking-wide">TIMOR-7F3A</h1>
+        </div>
+
+        <button type="button" onclick="copyInvite()" class="w-full py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-xs shadow-sm hover:bg-light-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+          <span id="copyText" data-design-text-token="label-lg">复制专属邀请链接</span>
+        </button>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+          好友通过链接首次购课，且过 24 小时保护期无退款后，奖励自动结算至您的钱包；严禁同钱包或关联地址自邀刷单。
+        </p>
+      </section>
+
+      <!-- Stats Grid -->
+      <section class="grid grid-cols-2 gap-gutter-sm">
+        <div class="backdrop-blur-xl bg-light-surface-container-lowest/85 rounded-xl border border-light-outline-variant/50 p-gutter-md shadow-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">有效邀请好友</span>
+          <div data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">12 人</div>
+        </div>
+        <div class="backdrop-blur-xl bg-light-surface-container-lowest/85 rounded-xl border border-light-outline-variant/50 p-gutter-md shadow-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">累计邀请返佣</span>
+          <div data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">240 TIMOR</div>
+        </div>
+      </section>
+
+      <!-- Reward Ledger -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">返佣与活动明细</h2>
+        <div class="backdrop-blur-xl bg-light-surface-container-lowest/85 rounded-xl border border-light-outline-variant/50 divide-y divide-light-outline-variant/40">
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <div data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">好友 0x91...4c 首单购课返佣</div>
+              <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">待过 24h 保护期 · 剩 14h</div>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-warning tabular-nums">+20.00 TIMOR</span>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <div data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">常规学习打卡活动奖励 (3% 池)</div>
+              <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">2026-12-12 · 已结算</div>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-success tabular-nums">+15.00 TIMOR</span>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <div data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">好友 0x5a...8e 首单购课返佣</div>
+              <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">2026-12-10 · 已结算</div>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-success tabular-nums">+20.00 TIMOR</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function copyInvite() {
+      document.getElementById('copyText').textContent = '已复制邀请链接 (TIMOR-7F3A)';
+      setTimeout(() => {
+        document.getElementById('copyText').textContent = '复制专属邀请链接';
+      }, 2500);
+    }
+  </script>
+
+
+</body></html>

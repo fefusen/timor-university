@@ -1,0 +1,632 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIMOR University — 选课广场与首页</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F5E4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF4F1',
+        'on-success-container': '#134234',
+        'warning': '#8C5319',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#F9F1E8',
+        'on-warning-container': '#5E350B',
+        'light-primary': '#191B21',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E3037',
+        'light-on-primary-container': '#E2E2EA',
+        'light-secondary': '#3D414A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAECEF',
+        'light-on-secondary-container': '#1E2026',
+        'light-tertiary': '#4B4E58',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E5E7EB',
+        'light-on-tertiary-container': '#1F2128',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#181B25',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D7D9E7',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EBEDFB',
+        'light-surface-container-high': '#E5E7F5',
+        'light-surface-container-highest': '#E0E2F0',
+        'light-on-surface': '#181B25',
+        'light-surface-variant': '#E3E2E7',
+        'light-on-surface-variant': '#46464B',
+        'light-outline': '#76777B',
+        'light-outline-variant': '#C7C6CB',
+        'light-inverse-surface': '#2D303B',
+        'light-inverse-on-surface': '#EEF0FE',
+        'light-inverse-primary': '#C5C6CE',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#E2E2EA',
+        'dark-on-primary': '#191B21',
+        'dark-primary-container': '#2E3037',
+        'dark-on-primary-container': '#E2E2EA',
+        'dark-secondary': '#AAC7FF',
+        'dark-on-secondary': '#002F65',
+        'dark-secondary-container': '#005CBA',
+        'dark-on-secondary-container': '#DFE8FF',
+        'dark-tertiary': '#B8C3FF',
+        'dark-on-tertiary': '#002388',
+        'dark-tertiary-container': '#001252',
+        'dark-on-tertiary-container': '#DDE1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#10131D',
+        'dark-on-background': '#E0E2F0',
+        'dark-surface': '#10131D',
+        'dark-surface-dim': '#10131D',
+        'dark-surface-bright': '#363944',
+        'dark-surface-container-lowest': '#0A0E17',
+        'dark-surface-container-low': '#181B25',
+        'dark-surface-container': '#1C1F29',
+        'dark-surface-container-high': '#262A34',
+        'dark-surface-container-highest': '#31343F',
+        'dark-on-surface': '#E0E2F0',
+        'dark-surface-variant': '#46464B',
+        'dark-on-surface-variant': '#C7C6CB',
+        'dark-outline': '#909095',
+        'dark-outline-variant': '#46464B',
+        'dark-inverse-surface': '#E0E2F0',
+        'dark-inverse-on-surface': '#2D303B',
+        'dark-inverse-primary': '#5D5E65',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Rubik:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+
+  <div class="min-h-[1024px] flex flex-col relative overflow-x-hidden bg-gradient-to-b from-light-secondary-container/40 via-light-surface to-light-surface-container-low/60" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Floating Liquid Glass Navigation Bar -->
+    <header class="sticky top-0 z-40 pt-gutter-md px-gutter-md md:px-page-margin">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-lg h-14 rounded-full backdrop-blur-xl bg-light-surface-container-lowest/75 border border-light-outline-variant/40 shadow-sm flex items-center justify-between gap-gutter-md">
+        <!-- Brand Mark (Obsidian Charcoal) -->
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-full">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">school</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tracking-tight">TIMOR University</span>
+        </a>
+
+        <!-- Center Navigation -->
+        <nav aria-label="主导航" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#marketplace" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">选课广场</a>
+          <a href="#exchange" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">兑换中心</a>
+          <a href="#learning" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">我的学习</a>
+          <a href="#verify" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">证书核验</a>
+          <a href="#instructor" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">讲师工作台</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="hidden sm:inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full backdrop-blur-md bg-light-surface-container-low/80 border border-light-outline-variant/40">
+            <!-- COMPONENT: badge-dot -->
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="测试链已连接" class="inline-block w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">EVM 测试链</span>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-lg">连接钱包</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Editorial Hero Section -->
+      <section class="pt-gutter-xl pb-gutter-xl px-gutter-md md:px-page-margin max-w-[1280px] mx-auto">
+        <div class="flex flex-col items-center text-center gap-gutter-lg max-w-3xl mx-auto">
+          <!-- COMPONENT: chip-with-icon -->
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full backdrop-blur-md bg-light-surface-container-lowest/75 border border-light-outline-variant/50 text-light-on-surface font-label text-label-md shadow-sm transition-colors duration-state-change hover:bg-light-surface-container-lowest">
+            <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-md">24 小时智能合约托管 · ERC-721 完课证书</span>
+          </button>
+
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">学有所成，链上可证。</h1>
+
+          <!-- COMPONENT: typography-body -->
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">用钱包直接登录，以 TIMOR 购买精选 Web3 课程。每笔课款享有 24 小时保护期，修完课程即可获得永久可核验的 NFT 完课证书与激励。</p>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+            <!-- COMPONENT: button-primary -->
+            <a href="#marketplace" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">探索选课广场</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="#exchange" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full backdrop-blur-md bg-light-surface-container-lowest/75 text-light-on-surface border border-light-outline-variant/60 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-lowest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">USDC 兑换 TIMOR</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Showcase Visual with Floating Frosted Glass Telemetry Bar -->
+        <div class="relative mt-gutter-xl rounded-xl overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant/40 shadow-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7r5ATaRtd3IeN1Hr4Qxf9ScSd2AN3qxo5IDfJi-YLm0o-oaEcdnEjUXgU7Am0_91GmejRrGodgNPlnCzqzUnIlM60pycWb9w-cXvwWwJEd7sIlxdCiNLvfBRE7iXWtlkRtubh_F9fSE2itRqCvOp2fkYVg4ju66woZnhw7tSuoPQynDeMOP6eve-eCrwJCsJUtYAnJdWP1mLK19-1twiye9YInWr86D2XaQh_BsyKCqzOcLfrG6I8Yw1YiZEJKAc" alt="TIMOR University 链上学术晶体雕塑" class="w-full h-[320px] md:h-[440px] object-cover">
+          <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md md:right-auto md:max-w-xl rounded-lg backdrop-blur-xl bg-light-surface-container-lowest/80 border border-light-surface-container-lowest px-gutter-lg py-gutter-md shadow-sm flex flex-wrap items-center gap-gutter-lg">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">固定总量</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">10,000,000 TIMOR</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">保护期机制</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">24 小时托管</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">证书标准</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">ERC-721</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S01 Course Marketplace Section -->
+      <section id="marketplace" class="py-section px-gutter-md md:px-page-margin max-w-[1280px] mx-auto flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">选课广场</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">所有课程均以 TIMOR 固定标价，购课前可先试看公开章节并核对结课方式。</p>
+          </div>
+          <span data-design-text-token="mono-sm" id="course-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">共 4 门在售课程</span>
+        </div>
+
+        <!-- Search & Category Filter Bar (Frosted Glass) -->
+        <div class="backdrop-blur-xl bg-light-surface-container-lowest/75 rounded-xl border border-light-outline-variant/40 p-gutter-md flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="课程分类筛选">
+            <!-- COMPONENT: chip-filter-selected -->
+            <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" data-filter="all" class="filter-chip inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-light-on-surface text-light-surface-container-lowest font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-md">全部课程</span>
+            </button>
+
+            <!-- COMPONENT: chip-action -->
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" data-filter="security" class="filter-chip inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-md">智能合约</span>
+            </button>
+
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" data-filter="defi" class="filter-chip inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-md">协议设计</span>
+            </button>
+
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" data-filter="exempt" class="filter-chip inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-md">免试结课</span>
+            </button>
+
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" data-filter="free" class="filter-chip inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-md">免费公开课</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <label for="course-search" class="sr-only">搜索课程</label>
+            <div class="relative flex-1 lg:w-72">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="course-search" type="search" placeholder="搜索课程名或讲师..." class="w-full pl-9 pr-4 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+            </div>
+          </div>
+        </div>
+
+        <!-- Course Grid (2x2 Editorial Cards) -->
+        <div id="course-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Course 1 -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#course-101" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-category="security exam paid" data-title="EVM 智能合约安全与审计实战 陈明远" class="course-card group h-full backdrop-blur-xl bg-light-surface-container-lowest/80 rounded-xl border border-light-outline-variant/50 overflow-hidden shadow-sm transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary flex flex-col justify-between">
+            <div class="flex flex-col">
+              <div class="relative overflow-hidden bg-light-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmpw1MQMWlOHedRVf3PqGiej7x9j0DJuN478QGPKojAfC9pIO5gFLPdmBnaAw0RwPJ4TShrpg_4z7-EUWQIgNh2yBB9hjTrwNtwMc7nGt3kvDDjPiRnmQsAZKKXmwL-hC0Dtaluofxih68290Hh4USyZ2UMf4BG2T4AnzFhAU-Xy6-aAxBq9fBpAIjuFKZd9gY1sLgQPywSdGy3nXoWNM23QJ-XAtkBvKPlBFYQj3nqVM4mTJofeSrOFVVpSRWJGv2JsM" alt="EVM 智能合约安全与审计实战" class="w-full h-56 object-cover transition-transform duration-surface-enter group-hover:scale-[1.02]">
+                <span data-component-id="badge-status-exam" data-component-type="badge" data-component-variant="status" role="status" class="absolute top-gutter-md left-gutter-md inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-xl bg-light-surface-container-lowest/80 border border-light-surface-container-lowest text-light-on-surface font-label text-label-sm shadow-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">quiz</span>
+                  <span data-design-text-token="label-sm">考试结课 · 80分及格</span>
+                </span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">讲师：陈明远 · 版本 v2.1</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">12 课时 · 含 2 节试看</span>
+                </div>
+
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">EVM 智能合约安全与审计实战</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    深入重入攻击、托管状态机与资金守恒校验，完成必修内容并通过线上抽题考试即可铸造链上证书。
+                  </p>
+                </header>
+              </div>
+            </div>
+
+            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-baseline gap-gutter-sm">
+                <span data-design-text-token="title-lg" class="font-mono text-title-lg text-light-on-surface tabular-nums">1,000 TIMOR</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">完课最高奖 15 TIMOR</span>
+              </div>
+              <span data-design-text-token="label-lg" class="inline-flex items-center gap-1 font-label text-label-lg text-light-on-surface">
+                <span>查看详情</span>
+                <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:translate-x-0.5" aria-hidden="true">arrow_forward</span>
+              </span>
+            </footer>
+          </a>
+
+          <!-- Course 2 -->
+          <a href="#course-102" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-category="defi exempt paid" data-title="DeFi 协议设计与代币经济模型 林若曦" class="course-card group h-full backdrop-blur-xl bg-light-surface-container-lowest/80 rounded-xl border border-light-outline-variant/50 overflow-hidden shadow-sm transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary flex flex-col justify-between">
+            <div class="flex flex-col">
+              <div class="relative overflow-hidden bg-light-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyK0TSPpRV1syRhM5HUwMXhudxCkGjWb4ROXDg4xYHoK0Ji6WjZND7OrZz_IdwQcn8Ehn49MsvOH-eQ1ayt6tlgHVW_VfEta1d6ecG4balqywXnls2QvVWFcnV5R5ME4bonmlyyEGhNqjLmEfTAmIf4xEjrlvofFblWIcg52IszYnIaSZQOuaCrFBd4dPfJJvomoSSRLIH9a5DDj4O5q0SWGHC4oHfjPcCcFmaNDOMEUI90XU_S9KXz3MKOv1hLA" alt="DeFi 协议设计与代币经济模型" class="w-full h-56 object-cover transition-transform duration-surface-enter group-hover:scale-[1.02]">
+                <span data-component-id="badge-status-exempt" data-component-type="badge" data-component-variant="status" role="status" class="absolute top-gutter-md left-gutter-md inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-xl bg-light-surface-container-lowest/80 border border-light-surface-container-lowest text-light-on-surface font-label text-label-sm shadow-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-sm">免试结课</span>
+                </span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">讲师：林若曦 · 版本 v1.4</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">8 课时 · 含 1 节试看</span>
+                </div>
+
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">DeFi 协议设计与代币经济模型</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    拆解固定发行分配、奖励递减曲线与自动分账模型，修完所有必修章节即自动确认完课。
+                  </p>
+                </header>
+              </div>
+            </div>
+
+            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-baseline gap-gutter-sm">
+                <span data-design-text-token="title-lg" class="font-mono text-title-lg text-light-on-surface tabular-nums">680 TIMOR</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">完课最高奖 10.2 TIMOR</span>
+              </div>
+              <span data-design-text-token="label-lg" class="inline-flex items-center gap-1 font-label text-label-lg text-light-on-surface">
+                <span>查看详情</span>
+                <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:translate-x-0.5" aria-hidden="true">arrow_forward</span>
+              </span>
+            </footer>
+          </a>
+
+          <!-- Course 3 -->
+          <a href="#course-103" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-category="security exam paid" data-title="零知识证明与 ZK-Rollup 工程 周子昂" class="course-card group h-full backdrop-blur-xl bg-light-surface-container-lowest/80 rounded-xl border border-light-outline-variant/50 overflow-hidden shadow-sm transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary flex flex-col justify-between">
+            <div class="flex flex-col">
+              <div class="relative overflow-hidden bg-light-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxq3miGmnKDpd89FSAKG9ft_xsIxhn3jRVVKalPyIYtBUDdRETQ3weSqfLKC4baxefuV-Qx7vKbl4rKrkM-LWlF0MDSaPP0xQ4WyMUnfnQhT_WhGQm9eD35JLODP9mN8zDgn9WzrvgYUnmo4XgMExXPd6waYAIK8Ta-8l2V4xr1fwqdvl4DmddsQXCFd3u0rpWKzr4_MKmEfF3zJ8KDk359aaLxm0xq89JKwOkV85crjqcoAnLyrJoTnEJbxEAgnpj" alt="零知识证明与 ZK-Rollup 工程" class="w-full h-56 object-cover transition-transform duration-surface-enter group-hover:scale-[1.02]">
+                <span data-component-id="badge-status-exam" data-component-type="badge" data-component-variant="status" role="status" class="absolute top-gutter-md left-gutter-md inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-xl bg-light-surface-container-lowest/80 border border-light-surface-container-lowest text-light-on-surface font-label text-label-sm shadow-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">quiz</span>
+                  <span data-design-text-token="label-sm">考试结课 · 80分及格</span>
+                </span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">讲师：周子昂 · 版本 v1.0</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">10 课时 · 含 2 节试看</span>
+                </div>
+
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">零知识证明与 ZK-Rollup 工程</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    从算术电路到链上验证合约，结合可复现算例掌握 Layer 2 扩容与隐私证明落地。
+                  </p>
+                </header>
+              </div>
+            </div>
+
+            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-baseline gap-gutter-sm">
+                <span data-design-text-token="title-lg" class="font-mono text-title-lg text-light-on-surface tabular-nums">1,200 TIMOR</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">完课最高奖 18 TIMOR</span>
+              </div>
+              <span data-design-text-token="label-lg" class="inline-flex items-center gap-1 font-label text-label-lg text-light-on-surface">
+                <span>查看详情</span>
+                <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:translate-x-0.5" aria-hidden="true">arrow_forward</span>
+              </span>
+            </footer>
+          </a>
+
+          <!-- Course 4 (Free Course) -->
+          <a href="#course-104" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-category="defi exempt free" data-title="Web3 产品架构与钱包交互规范 沈知秋" class="course-card group h-full backdrop-blur-xl bg-light-surface-container-lowest/80 rounded-xl border border-light-outline-variant/50 overflow-hidden shadow-sm transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary flex flex-col justify-between">
+            <div class="flex flex-col">
+              <div class="relative overflow-hidden bg-light-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1busik2fs0NIkcDiA_c8vE99zssGdyqXxf3UsasejYKywsyUQFxrw-9dMJGnUJXDp0WPaM2B2mwdnbdChEZuVq00aBbiiQ6wQE8QP9rbqRxwnDiBFvOkqkrC_luhK37kA8iH9bY2A55cpoyCeEgZ_cCoxsNvfXJa_pFTPQvz8SxTqWWis9gAEzutMCclUf0C9Q4G9p2qaInbckdKy7NPW69Wntl_lMz5K0gWp7WE6dbzAum9ZnOJcJ203cLm9" alt="Web3 产品架构与钱包交互规范" class="w-full h-56 object-cover transition-transform duration-surface-enter group-hover:scale-[1.02]">
+                <span data-component-id="badge-status-exempt" data-component-type="badge" data-component-variant="status" role="status" class="absolute top-gutter-md left-gutter-md inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-xl bg-light-surface-container-lowest/80 border border-light-surface-container-lowest text-light-on-surface font-label text-label-sm shadow-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-sm">免试结课</span>
+                </span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">讲师：沈知秋 · 版本 v1.2</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">6 课时 · 免费公开课</span>
+                </div>
+
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Web3 产品架构与钱包交互规范</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    涵盖 ERC-4361 钱包签名、订单恢复状态机与交易回执展示，完成后即可获得免费 NFT 结课证书。
+                  </p>
+                </header>
+              </div>
+            </div>
+
+            <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-baseline gap-gutter-sm">
+                <span data-design-text-token="title-lg" class="font-mono text-title-lg text-light-on-surface tabular-nums">免费报名</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">可获完课 NFT 证书</span>
+              </div>
+              <span data-design-text-token="label-lg" class="inline-flex items-center gap-1 font-label text-label-lg text-light-on-surface">
+                <span>立即报名</span>
+                <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:translate-x-0.5" aria-hidden="true">arrow_forward</span>
+              </span>
+            </footer>
+          </a>
+
+        </div>
+
+        <!-- Empty State (hidden by default, shown when search yields 0 results) -->
+        <div id="empty-state" hidden class="backdrop-blur-xl bg-light-surface-container-lowest/80 rounded-lg border border-light-outline-variant/60 p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant" aria-hidden="true">search_off</span>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">未找到匹配的课程</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">请尝试更换关键词，或重置分类筛选查看全部在售课程。</p>
+          <button id="reset-filters" type="button" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container">
+            <span data-design-text-token="label-lg">清空筛选条件</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Apple-Style Bento Architecture Showcase: Escrow & Certificates -->
+      <section class="py-section px-gutter-md md:px-page-margin max-w-[1280px] mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Left Bento: 24h Escrow Protection -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 backdrop-blur-xl bg-light-surface-container-lowest/80 rounded-xl border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="inline-flex items-center gap-gutter-xs text-light-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield_lock</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">合约托管与资金守恒</span>
+              </div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">24 小时保护期内，学习与资金各走独立轨道。</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                购课资金入账后即锁定于托管合约 24 小时。保护期内若必修有效进度严格低于 10% 且未完课，随时可一键原路全额退回 TIMOR。
+              </p>
+            </div>
+
+            <!-- Transparent Split Ratio Strip (from PRD Page 20) -->
+            <div class="bg-light-surface-container-low rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">单笔实付自动分账比例（满 24 小时无争议后执行）</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">100% 守恒</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-gutter-sm">
+                <div class="backdrop-blur-xl bg-light-surface-container-lowest/80 rounded-DEFAULT p-3 flex flex-col gap-1">
+                  <span data-design-text-token="title-md" class="font-mono text-title-md text-light-secondary tabular-nums">80%</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">讲师钱包</span>
+                </div>
+                <div class="backdrop-blur-xl bg-light-surface-container-lowest/80 rounded-DEFAULT p-3 flex flex-col gap-1">
+                  <span data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums">10%</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">平台分成</span>
+                </div>
+                <div class="backdrop-blur-xl bg-light-surface-container-lowest/80 rounded-DEFAULT p-3 flex flex-col gap-1">
+                  <span data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums">5%</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">生态储备</span>
+                </div>
+                <div class="backdrop-blur-xl bg-light-surface-container-lowest/80 rounded-DEFAULT p-3 flex flex-col gap-1">
+                  <span data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums">3%</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">学员奖励池</span>
+                </div>
+                <div class="backdrop-blur-xl bg-light-surface-container-lowest/80 rounded-DEFAULT p-3 flex flex-col gap-1">
+                  <span data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums">2%</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">讲师激励池</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right Bento: ERC-721 Certificate -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 backdrop-blur-xl bg-light-surface-container-lowest/80 rounded-xl border border-light-outline-variant/60 overflow-hidden shadow-sm flex flex-col justify-between">
+            <div class="p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="inline-flex items-center gap-gutter-xs text-light-secondary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspace_premium</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">ERC-721 链上完课凭证</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">独立签发，公开可核验</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                平台代付铸造手续费。证书公开页严格区分「原始获证人」与「当前持有人」，转让不转移学习权益与领奖资格。
+              </p>
+            </div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDcMkGTpD9Oo3A_RFBdOYYqh1-mbGqHaGiL3A5mwIm_lh3RuK1inhTJMy1mwEgGxzkHyIKDENkRmNcS0ZYskiRLdGrSdcEWqyifudHjWBxxZCe4P75dXCT_nGJ-_6LAknJZB80CbSkhgbE1PeMDv2QWCPDhhGwqqv_vkIqelmxn8CrYiw6q1-y6KGeSVGw-Ap-bEZpQiRdY9xlpxHwQwEr6o9kks6fgGzBakuW9X1_n26vPT6yzMzo3EBhngrFbafvpr88" alt="TIMOR University ERC-721 完课证书徽章" class="w-full h-60 object-cover">
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant/50 py-gutter-xl px-gutter-md md:px-page-margin">
+      <div class="max-w-[1280px] mx-auto flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">学员中心</span>
+            <a href="#marketplace" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">选课广场</a>
+            <a href="#exchange" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">USDC 兑换 TIMOR</a>
+            <a href="#learning" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">我的学习与资产</a>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">讲师与教学</span>
+            <a href="#instructor" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">申请讲师入驻</a>
+            <a href="#instructor-studio" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">课程与题库管理</a>
+            <a href="#instructor-income" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">分账与发课补贴</a>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">公开核验</span>
+            <a href="#verify" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">证书真伪查验</a>
+            <a href="#escrow" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">24 小时保护期规则</a>
+            <a href="#invite" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">单层邀请激励</a>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">系统与治理</span>
+            <a href="#admin" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">教务与管理后台</a>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">ERC-20 · ERC-721</span>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            © 2026 TIMOR University · 单条 EVM 兼容测试链产品评审稿 V1.0，不构成正式发行、定价或收益承诺。
+          </p>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">S01 · Course Marketplace</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.course-card');
+      const searchInput = document.getElementById('course-search');
+      const countEl = document.getElementById('course-count');
+      const emptyState = document.getElementById('empty-state');
+      const resetBtn = document.getElementById('reset-filters');
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const categories = (card.getAttribute('data-category') || '').split(' ');
+          const title = (card.getAttribute('data-title') || '').toLowerCase();
+          const matchesCategory = activeFilter === 'all' || categories.includes(activeFilter);
+          const matchesQuery = !query || title.includes(query);
+          const show = matchesCategory && matchesQuery;
+          card.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        countEl.textContent = '共 ' + visibleCount + ' 门在售课程';
+        emptyState.hidden = visibleCount > 0;
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.getAttribute('data-filter') || 'all';
+          chips.forEach((c) => {
+            const isSelected = c === chip;
+            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            c.classList.toggle('bg-light-on-surface', isSelected);
+            c.classList.toggle('text-light-surface-container-lowest', isSelected);
+            c.classList.toggle('bg-light-surface-container-low', !isSelected);
+            c.classList.toggle('text-light-on-surface-variant', !isSelected);
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        chips[0].click();
+      });
+    })();
+  </script>
+
+
+
+</body></html>
