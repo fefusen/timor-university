@@ -17,6 +17,9 @@
       "cache": false,
       "persistent": true
     },
+    "test": {
+      "dependsOn": ["^build"]
+    },
     "start": {
       "dependsOn": ["build"],
       "cache": false,
